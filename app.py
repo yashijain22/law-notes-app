@@ -7,9 +7,17 @@ from wtforms.validators import DataRequired, Length, Email, EqualTo, ValidationE
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 import os
+from dotenv import load_dotenv
+
+# Local .env load karega (Render pe ignore ho jayega)
+load_dotenv()
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'change_this_to_a_secret'  # change in production
+
+# SECRET_KEY ko env variable se le raha hai (Render ke liye)
+app.config['SECRET_KEY'] = os.environ.get("SECRET_KEY", "fallback_secret_key")
+
+# Database config
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 

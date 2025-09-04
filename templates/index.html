@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Welcome - LawNotes{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1>Law Notes — organize your study</h1>
+  <p>Create and manage notes for Constitutional, Criminal, Contract law and more.</p>
+  {% if not current_user.is_authenticated %}
+    <a class="btn btn-primary" href="{{ url_for('register') }}">Get started</a>
+  {% else %}
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+  {% endif %}
+</div>
+{% endblock %}

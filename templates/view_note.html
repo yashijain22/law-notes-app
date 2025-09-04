@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h3>{{ note.title }}</h3>
+    <small class="text-muted">{{ note.subject }} • {{ note.tags }}</small>
+  </div>
+  <div>
+    <a class="btn btn-sm btn-primary" href="{{ url_for('edit_note', note_id=note.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}" style="display:inline" onsubmit="return confirm('Delete this note?');">
+      <button class="btn btn-sm btn-danger">Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="card p-3">
+  <!-- content stored as HTML from quill -->
+  <div>{{ note.content | safe }}</div>
+</div>
+{% endblock %}

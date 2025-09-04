@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Virtual environment
+venv/
+
+# Environment files
+.env
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
